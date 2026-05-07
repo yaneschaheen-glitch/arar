@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبيان تقييم النظام المالي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --primary-light: #1e4976;
+    --accent: #c9a84c;
+    --accent-light: #e2c472;
+    --accent-glow: rgba(201,168,76,0.18);
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #1a2636;
+    --text-muted: #5a6a7e;
+    --border: #dde3ed;
+    --success: #2e7d57;
+    --danger: #c0392b;
+    --section-bg: #eef1f7;
+    --shadow: 0 4px 32px rgba(26,58,92,0.10);
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0f2a45 60%, #0a1e32 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 100px;
+    padding: 6px 20px;
+    margin-bottom: 22px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.5;transform:scale(1.5);}
+  }
+  .header-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .header-title span { color: var(--accent); }
+  .header-desc {
+    color: rgba(255,255,255,0.62);
+    font-size: 0.98rem;
+    font-weight: 400;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .header-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+  }
+  .header-meta-item svg { opacity: 0.7; }
+
+  /* PROGRESS */
+  .progress-bar-outer {
+    background: #e4eaf3;
+    height: 6px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* MAIN */
+  .main-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 16px 80px;
+  }
+
+  /* SECTION CARD */
+  .section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .section-card:nth-child(2){animation-delay:.05s}
+  .section-card:nth-child(3){animation-delay:.10s}
+  .section-card:nth-child(4){animation-delay:.15s}
+  .section-card:nth-child(5){animation-delay:.20s}
+  .section-card:nth-child(6){animation-delay:.25s}
+  .section-card:nth-child(7){animation-delay:.30s}
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 28px;
+    background: linear-gradient(135deg, var(--primary) 0%, #1e4976 100%);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .section-header:hover { background: linear-gradient(135deg, #1e4976 0%, #245a8e 100%); }
+  .section-icon {
+    width: 42px; height: 42px;
+    background: var(--accent-glow);
+    border: 1.5px solid rgba(201,168,76,0.4);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-icon svg { color: var(--accent); }
+  .section-title-wrap { flex: 1; }
+  .section-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    opacity: 0.85;
+  }
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .section-toggle {
+    width: 28px; height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.08);
+    border-radius: 7px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .section-toggle svg { color: rgba(255,255,255,0.7); }
+  .section-card.collapsed .section-toggle { transform: rotate(180deg); }
+  .section-body {
+    padding: 28px;
+    transition: all 0.35s ease;
+  }
+  .section-card.collapsed .section-body { display: none; }
+
+  /* FORM ELEMENTS */
+  .form-label {
+    display: block;
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .form-label .required {
+    color: #e05252;
+    margin-right: 4px;
+    font-size: 1rem;
+  }
+  .form-group { margin-bottom: 28px; }
+  .form-group:last-child { margin-bottom: 0; }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.93rem;
+    color: var(--text);
+    background: var(--bg);
+    direction: rtl;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .form-textarea { min-height: 90px; resize: vertical; line-height: 1.7; }
+
+  /* RADIO / CHECKBOX groups */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .options-grid.cols-2 { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .options-grid.cols-1 { grid-template-columns: 1fr; }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    user-select: none;
+    background: var(--bg);
+  }
+  .option-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    transform: translateY(-1px);
+  }
+  .option-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .option-item input[type="checkbox"],
+  .option-item input[type="radio"] { display: none; }
+
+  .custom-check {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 2px solid #b0bec5;
+    background: #fff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .option-item.selected .custom-check {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .custom-check svg { display: none; }
+  .option-item.selected .custom-check svg { display: block; }
+
+  .custom-radio {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid #b0bec5;
+    background: #fff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .option-item.selected .custom-radio {
+    border-color: var(--accent);
+  }
+  .custom-radio-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 0.2s;
+  }
+  .option-item.selected .custom-radio-dot { transform: scale(1); }
+
+  .option-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* RATING TABLE */
+  .rating-table-wrap { overflow-x: auto; }
+  .rating-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+    font-size: 0.88rem;
+  }
+  .rating-table thead tr {
+    background: var(--primary);
+  }
+  .rating-table thead th {
+    padding: 13px 10px;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+  .rating-table thead th:first-child { text-align: right; padding-right: 18px; border-radius: 10px 0 0 0; }
+  .rating-table thead th:last-child { border-radius: 0 10px 0 0; }
+  .rating-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .rating-table tbody tr:last-child { border-bottom: none; }
+  .rating-table tbody tr:hover { background: #f8fafc; }
+  .rating-table tbody td {
+    padding: 13px 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .rating-table tbody td:first-child {
+    text-align: right;
+    padding-right: 18px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.9rem;
+    width: 40%;
+  }
+  .table-radio {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid #b0bec5;
+    margin: 0 auto;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .table-radio:hover { border-color: var(--accent); }
+  .table-radio.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .table-radio-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 0.2s;
+  }
+  .table-radio.selected .table-radio-dot { transform: scale(1); }
+
+  /* SATISFACTION SCALE */
+  .satisfaction-scale {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sat-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 16px 8px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Cairo', sans-serif;
+  }
+  .sat-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    transform: translateY(-2px);
+  }
+  .sat-btn.selected { border-color: var(--accent); background: var(--accent-glow); }
+  .sat-btn.selected .sat-label { color: var(--primary); }
+  .sat-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .sat-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); display: block; line-height: 1.4; }
+
+  /* SAT ICONS using CSS shapes */
+  .face { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; }
+  .face-very-happy { background: #fff8e6; border: 2px solid #f5c842; }
+  .face-happy { background: #eafaf1; border: 2px solid #52c987; }
+  .face-neutral { background: #f0f4ff; border: 2px solid #8fa3cc; }
+  .face-sad { background: #fff2f0; border: 2px solid #f08060; }
+  .face-very-sad { background: #fde8e8; border: 2px solid #e05252; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1.5px dashed var(--border); margin: 24px 0; }
+
+  /* OTHER INPUT ROW */
+  .other-input-wrap { margin-top: 10px; display: none; }
+  .other-input-wrap.show { display: flex; gap: 10px; align-items: center; }
+  .other-label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+
+  /* SUBMIT */
+  .submit-section {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 54px;
+    background: linear-gradient(135deg, var(--primary), #1e4976);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 28px rgba(26,58,92,0.28);
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(201,168,76,0.12));
+  }
+  .submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(26,58,92,0.36);
+  }
+  .submit-btn:active { transform: translateY(-1px); }
+  .submit-note {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* SUCCESS MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,24,40,0.65);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 52px 44px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(10,24,40,0.28);
+    animation: modalIn 0.4s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes modalIn {
+    from{opacity:0;transform:scale(0.85);}
+    to{opacity:1;transform:scale(1);}
+  }
+  .modal-check {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #2e7d57, #3aaa70);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 24px rgba(46,125,87,0.3);
+  }
+  .modal-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .modal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .modal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 36px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .modal-btn:hover { background: #1e4976; transform: translateY(-1px); }
+
+  /* VALIDATION */
+  .field-error { font-size: 0.78rem; color: #e05252; margin-top: 6px; display: none; font-weight: 600; }
+  .field-error.show { display: block; }
+  .form-group.has-error .form-input,
+  .form-group.has-error .form-textarea {
+    border-color: #e05252;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+  }
+
+  /* TOOLTIP */
+  .hint {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  @media(max-width:600px){
+    .section-body { padding: 18px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .satisfaction-scale { flex-direction: column; }
+    .sat-btn { min-width: unset; }
+    .submit-btn { padding: 16px 32px; font-size: 0.97rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-badge">
+      <div class="header-badge-dot"></div>
+      استبيان رسمي - سري وسيتم معالجته بسرية تامة
+    </div>
+    <h1 class="header-title">استبيان تقييم<br><span>النظام المالي</span></h1>
+    <p class="header-desc">يهدف هذا الاستبيان إلى قياس رضا الموظفين عن النظام المالي وجمع مقترحات التطوير لتحسين بيئة العمل</p>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        يستغرق 5 - 8 دقائق
+      </div>
+      <div class="header-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        البيانات سرية بالكامل
+      </div>
+      <div class="header-meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        مخصص للموظفين
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main-wrap">
+
+  <!-- PROGRESS -->
+  <div class="progress-label">
+    <span>تقدم الاستبيان</span>
+    <span id="progressText">0%</span>
+  </div>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progressBar"></div>
+  </div>
+
+  <form id="surveyForm" novalidate>
+
+    <!-- SECTION 0: GENERAL INFO -->
+    <div class="section-card" id="sec0">
+      <div class="section-header" onclick="toggleSection('sec0')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم الاول</div>
+          <div class="section-title">المعلومات العامة</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;" class="info-grid">
+          <div class="form-group">
+            <label class="form-label">الادارة / القسم <span class="required">*</span></label>
+            <input type="text" class="form-input" id="department" placeholder="مثال: قسم المحاسبة" required>
+            <div class="field-error" id="err-department">يرجى إدخال اسم القسم</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">المسمى الوظيفي <span class="required">*</span></label>
+            <input type="text" class="form-input" id="jobTitle" placeholder="مثال: محاسب اول" required>
+            <div class="field-error" id="err-jobTitle">يرجى إدخال المسمى الوظيفي</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">سنوات استخدام النظام <span class="required">*</span></label>
+          <div class="options-grid cols-2">
+            <label class="option-item" onclick="selectRadio(this,'exp')">
+              <input type="radio" name="exp" value="less1">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">اقل من سنة</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'exp')">
+              <input type="radio" name="exp" value="1to3">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">من 1 الى 3 سنوات</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'exp')">
+              <input type="radio" name="exp" value="more3">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">اكثر من 3 سنوات</span>
+            </label>
+          </div>
+          <div class="field-error" id="err-exp">يرجى تحديد سنوات الخبرة</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">مدى استخدامك للنظام <span class="required">*</span></label>
+          <div class="options-grid cols-2">
+            <label class="option-item" onclick="selectRadio(this,'usage')">
+              <input type="radio" name="usage" value="daily">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">يومي</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'usage')">
+              <input type="radio" name="usage" value="weekly">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">اسبوعي</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'usage')">
+              <input type="radio" name="usage" value="sometimes">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">احيانا</span>
+            </label>
+          </div>
+          <div class="field-error" id="err-usage">يرجى تحديد مدى الاستخدام</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: GENERAL RATING TABLE -->
+    <div class="section-card" id="sec1">
+      <div class="section-header" onclick="toggleSection('sec1')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم الثاني</div>
+          <div class="section-title">التقييم العام للنظام</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <p class="hint">قيّم العناصر التالية من ممتاز الى ضعيف جدا</p>
+        <div class="rating-table-wrap">
+          <table class="rating-table" id="genRatingTable">
+            <thead>
+              <tr>
+                <th>العنصر</th>
+                <th>ممتاز</th>
+                <th>جيد جدا</th>
+                <th>جيد</th>
+                <th>ضعيف</th>
+                <th>ضعيف جدا</th>
+              </tr>
+            </thead>
+            <tbody id="genRatingBody"></tbody>
+          </table>
+        </div>
+        <div class="field-error" id="err-genRating" style="margin-top:10px;">يرجى تقييم جميع العناصر</div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PROBLEMS -->
+    <div class="section-card" id="sec2">
+      <div class="section-header" onclick="toggleSection('sec2')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم الثالث</div>
+          <div class="section-title">المشاكل الحالية في النظام</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-group">
+          <label class="form-label">ما ابرز المشاكل التي تواجهك اثناء استخدام النظام؟</label>
+          <span class="hint">يمكنك اختيار اكثر من خيار</span>
+          <div class="options-grid" id="problemsGrid">
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="slow">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">بطء في الاداء</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="crashes">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">توقف او اعطال متكررة</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="hard-use">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">صعوبة في الاستخدام</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="report-errors">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">اخطاء في التقارير</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="permissions">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">مشاكل في الصلاحيات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="search">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">صعوبة البحث عن البيانات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="integration">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">عدم تكامل الاقسام</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="print">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">مشاكل في الطباعة</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="problems" value="backup">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">مشاكل في النسخ الاحتياطي</span>
+            </label>
+            <label class="option-item" id="problemOtherItem" onclick="toggleCheck(this, 'problemOtherInput')">
+              <input type="checkbox" name="problems" value="other">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">اخرى</span>
+            </label>
+          </div>
+          <div class="other-input-wrap" id="problemOtherInput">
+            <span class="other-label">اذكرها:</span>
+            <input type="text" class="form-input" placeholder="حدد المشكلة..." style="max-width:360px;">
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="form-group">
+          <label class="form-label">هل تؤثر هذه المشاكل على سير العمل؟ <span class="required">*</span></label>
+          <div class="options-grid cols-2">
+            <label class="option-item" onclick="selectRadio(this,'impact')">
+              <input type="radio" name="impact" value="high">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">نعم بشكل كبير</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'impact')">
+              <input type="radio" name="impact" value="medium">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">نعم بشكل متوسط</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'impact')">
+              <input type="radio" name="impact" value="minor">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">تاثير بسيط</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'impact')">
+              <input type="radio" name="impact" value="none">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">لا يوجد تاثير</span>
+            </label>
+          </div>
+          <div class="field-error" id="err-impact">يرجى تحديد مستوى التاثير</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">اذكر امثلة او ملاحظات على المشاكل التي واجهتها:</label>
+          <textarea class="form-textarea" id="problemNotes" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: FEATURES -->
+    <div class="section-card" id="sec3">
+      <div class="section-header" onclick="toggleSection('sec3')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم الرابع</div>
+          <div class="section-title">مميزات النظام الحالية</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-group">
+          <label class="form-label">ما اكثر المميزات التي تراها مفيدة في النظام؟</label>
+          <span class="hint">يمكنك اختيار اكثر من خيار</span>
+          <div class="options-grid">
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="data-entry">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">سهولة ادخال البيانات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="reports">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">التقارير المالية</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="accuracy">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">دقة العمليات الحسابية</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="dept-link">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">ربط الادارات ببعضها</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="accounts">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">متابعة القيود والحسابات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="security">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">الصلاحيات والامان</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="statements">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">سهولة استخراج الكشوفات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="features" value="multi-user">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">دعم تعدد المستخدمين</span>
+            </label>
+            <label class="option-item" id="featureOtherItem" onclick="toggleCheck(this,'featureOtherInput')">
+              <input type="checkbox" name="features" value="other">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">اخرى</span>
+            </label>
+          </div>
+          <div class="other-input-wrap" id="featureOtherInput">
+            <span class="other-label">اذكرها:</span>
+            <input type="text" class="form-input" placeholder="حدد الميزة..." style="max-width:360px;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ما الوظائف التي تستخدمها بشكل متكرر؟</label>
+          <textarea class="form-textarea" id="frequentFunctions" placeholder="اذكر الوظائف التي تستخدمها يوميا..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: IMPROVEMENTS -->
+    <div class="section-card" id="sec4">
+      <div class="section-header" onclick="toggleSection('sec4')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم الخامس</div>
+          <div class="section-title">التحسينات المطلوبة</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-group">
+          <label class="form-label">ما التحسينات التي ترغب بإضافتها للنظام؟</label>
+          <span class="hint">يمكنك اختيار اكثر من خيار</span>
+          <div class="options-grid">
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="speed">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">تحسين سرعة النظام</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="ui">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">تطوير واجهة الاستخدام</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="new-reports">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">اضافة تقارير جديدة</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="mobile">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">اضافة تطبيق للهاتف</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="permissions">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">تحسين نظام الصلاحيات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="notifications">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">دعم الاشعارات والتنبيهات</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="archive">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">تحسين البحث والارشفة</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="integration">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">ربط النظام بانظمة اخرى</span>
+            </label>
+            <label class="option-item" onclick="toggleCheck(this)">
+              <input type="checkbox" name="improvements" value="esign">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">دعم التوقيع الالكتروني</span>
+            </label>
+            <label class="option-item" id="improveOtherItem" onclick="toggleCheck(this,'improveOtherInput')">
+              <input type="checkbox" name="improvements" value="other">
+              <div class="custom-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span class="option-text">اخرى</span>
+            </label>
+          </div>
+          <div class="other-input-wrap" id="improveOtherInput">
+            <span class="other-label">اذكرها:</span>
+            <input type="text" class="form-input" placeholder="حدد التحسين..." style="max-width:360px;">
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="form-group">
+          <label class="form-label">هل تحتاج الى تدريب اضافي على النظام؟ <span class="required">*</span></label>
+          <div class="options-grid cols-2">
+            <label class="option-item" onclick="selectRadio(this,'training'); document.getElementById('trainingTypeWrap').style.display='block';">
+              <input type="radio" name="training" value="yes">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">نعم</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'training'); document.getElementById('trainingTypeWrap').style.display='none';">
+              <input type="radio" name="training" value="no">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">لا</span>
+            </label>
+          </div>
+          <div class="field-error" id="err-training">يرجى تحديد الاجابة</div>
+        </div>
+
+        <div id="trainingTypeWrap" style="display:none;" class="form-group">
+          <label class="form-label">ما نوع التدريب المطلوب؟</label>
+          <textarea class="form-textarea" id="trainingType" placeholder="اذكر نوع التدريب المطلوب..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: SATISFACTION -->
+    <div class="section-card" id="sec5">
+      <div class="section-header" onclick="toggleSection('sec5')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم السادس</div>
+          <div class="section-title">نسبة الرضى</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-group">
+          <label class="form-label">ما مدى رضاك عن النظام المالي بشكل عام؟ <span class="required">*</span></label>
+          <div class="satisfaction-scale" id="overallSat">
+            <div class="sat-btn" data-value="very-satisfied" onclick="selectSat(this,'overallSat')">
+              <div class="face face-very-happy">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5c842" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 13s1.5 2.5 4 2.5 4-2.5 4-2.5"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <span class="sat-label">راض جدا</span>
+            </div>
+            <div class="sat-btn" data-value="satisfied" onclick="selectSat(this,'overallSat')">
+              <div class="face face-happy">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52c987" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <span class="sat-label">راض</span>
+            </div>
+            <div class="sat-btn" data-value="neutral" onclick="selectSat(this,'overallSat')">
+              <div class="face face-neutral">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fa3cc" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <span class="sat-label">محايد</span>
+            </div>
+            <div class="sat-btn" data-value="unsatisfied" onclick="selectSat(this,'overallSat')">
+              <div class="face face-sad">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f08060" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <span class="sat-label">غير راض</span>
+            </div>
+            <div class="sat-btn" data-value="very-unsatisfied" onclick="selectSat(this,'overallSat')">
+              <div class="face face-very-sad">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e05252" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 17s-1.5-2.5-4-2.5-4 2.5-4 2.5"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </div>
+              <span class="sat-label">غير راض اطلاقا</span>
+            </div>
+          </div>
+          <div class="field-error" id="err-overallSat">يرجى تحديد مستوى الرضى</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="form-group">
+          <label class="form-label">قيّم رضاك عن العناصر التالية (1 = ضعيف جدا، 5 = ممتاز)</label>
+          <div class="rating-table-wrap">
+            <table class="rating-table" id="satRatingTable">
+              <thead>
+                <tr>
+                  <th>العنصر</th>
+                  <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+                </tr>
+              </thead>
+              <tbody id="satRatingBody"></tbody>
+            </table>
+          </div>
+          <div class="field-error" id="err-satRating" style="margin-top:10px;">يرجى تقييم جميع العناصر</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: RECOMMENDATIONS -->
+    <div class="section-card" id="sec6">
+      <div class="section-header" onclick="toggleSection('sec6')">
+        <div class="section-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="section-title-wrap">
+          <div class="section-number">القسم السابع</div>
+          <div class="section-title">المقترحات والتوصيات</div>
+        </div>
+        <div class="section-toggle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="form-group">
+          <label class="form-label">هل لديك اي اقتراحات لتطوير النظام المالي؟</label>
+          <textarea class="form-textarea" id="suggestions" placeholder="شاركنا اقتراحاتك وافكارك لتطوير النظام..." style="min-height:110px;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">هل توصي بالاستمرار باستخدام النظام بعد تطويره؟ <span class="required">*</span></label>
+          <div class="options-grid cols-2">
+            <label class="option-item" onclick="selectRadio(this,'recommend')">
+              <input type="radio" name="recommend" value="yes">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">نعم</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'recommend')">
+              <input type="radio" name="recommend" value="no">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">لا</span>
+            </label>
+            <label class="option-item" onclick="selectRadio(this,'recommend')">
+              <input type="radio" name="recommend" value="maybe">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="option-text">الى حد ما</span>
+            </label>
+          </div>
+          <div class="field-error" id="err-recommend">يرجى تحديد توصيتك</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <button type="submit" class="submit-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        ارسال الاستبيان
+      </button>
+      <p class="submit-note">شكرا لمشاركتكم، رايكم يساهم في تحسين النظام ورفع جودة العمل</p>
+    </div>
+
+  </form>
+</main>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-card">
+    <div class="modal-check">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2 class="modal-title">تم الارسال بنجاح!</h2>
+    <p class="modal-subtitle">شكرا لمشاركتك في استبيان تقييم النظام المالي. سيتم مراجعة اجاباتك والاستفادة منها في تطوير وتحسين النظام.</p>
+    <button class="modal-btn" onclick="resetForm()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.54"/></svg>
+      بدء استبيان جديد
+    </button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  جميع البيانات سرية ولن يتم مشاركتها مع اطراف اخرى &nbsp;|&nbsp; استبيان تقييم النظام المالي
+</footer>
+
+<script>
+  // ---- DATA ----
+  const genRatingItems = [
+    'سهولة استخدام النظام',
+    'سرعة النظام',
+    'استقرار النظام وعدم وجود اعطال',
+    'وضوح واجهة النظام',
+    'سهولة استخراج التقارير',
+    'دقة البيانات والعمليات المالية',
+    'سهولة البحث والوصول للمعلومات',
+    'مستوى الامان والصلاحيات',
+    'الدعم الفني والاستجابة للمشاكل'
+  ];
+  const satRatingItems = [
+    'الاداء العام',
+    'سهولة الاستخدام',
+    'الدعم الفني',
+    'التقارير',
+    'سرعة تنفيذ العمليات'
+  ];
+  const genRatingCols = ['ممتاز','جيد جدا','جيد','ضعيف','ضعيف جدا'];
+
+  // Build general rating table
+  const genBody = document.getElementById('genRatingBody');
+  genRatingItems.forEach((item, i) => {
+    const tr = document.createElement('tr');
+    let cells = `<td>${item}</td>`;
+    for(let c=0;c<5;c++){
+      cells += `<td><div class="table-radio" data-row="${i}" data-col="${c}" id="gr_${i}_${c}" onclick="selectTableRadio('gr',${i},${c},5)"><div class="table-radio-dot"></div></div></td>`;
+    }
+    tr.innerHTML = cells;
+    genBody.appendChild(tr);
+  });
+
+  // Build satisfaction rating table
+  const satBody = document.getElementById('satRatingBody');
+  satRatingItems.forEach((item, i) => {
+    const tr = document.createElement('tr');
+    let cells = `<td>${item}</td>`;
+    for(let c=0;c<5;c++){
+      cells += `<td><div class="table-radio" data-row="${i}" data-col="${c}" id="sr_${i}_${c}" onclick="selectTableRadio('sr',${i},${c},5)"><div class="table-radio-dot"></div></div></td>`;
+    }
+    tr.innerHTML = cells;
+    satBody.appendChild(tr);
+  });
+
+  // ---- INTERACTIONS ----
+  function toggleSection(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function selectRadio(el, name) {
+    document.querySelectorAll(`[onclick*="'${name}'"]`).forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    updateProgress();
+  }
+
+  function toggleCheck(el, otherId) {
+    el.classList.toggle('selected');
+    if(otherId){
+      const wrap = document.getElementById(otherId);
+      if(el.classList.contains('selected')) wrap.classList.add('show');
+      else wrap.classList.remove('show');
+    }
+    updateProgress();
+  }
+
+  function selectSat(el, groupId) {
+    document.querySelectorAll(`#${groupId} .sat-btn`).forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    updateProgress();
+  }
+
+  function selectTableRadio(prefix, row, col, total) {
+    for(let c=0;c<total;c++){
+      const el = document.getElementById(`${prefix}_${row}_${c}`);
+      if(el) el.classList.remove('selected');
+    }
+    document.getElementById(`${prefix}_${row}_${col}`).classList.add('selected');
+    updateProgress();
+  }
+
+  // ---- PROGRESS ----
+  function updateProgress() {
+    let filled = 0;
+    const total = 8;
+    if(document.getElementById('department').value.trim()) filled++;
+    if(document.getElementById('jobTitle').value.trim()) filled++;
+    if(document.querySelector('[name="exp"].selected')) filled++;
+    if(document.querySelector('[name="usage"].selected')) filled++;
+    if(document.querySelector('[name="impact"].selected')) filled++;
+    if(document.querySelector('#overallSat .sat-btn.selected')) filled++;
+    if(document.querySelector('[name="recommend"].selected')) filled++;
+    // check all gen rating rows
+    let genDone = true;
+    for(let i=0;i<genRatingItems.length;i++){
+      let rowDone = false;
+      for(let c=0;c<5;c++){ if(document.getElementById(`gr_${i}_${c}`)?.classList.contains('selected')) rowDone=true; }
+      if(!rowDone) genDone=false;
+    }
+    if(genDone) filled++;
+    const pct = Math.round((filled/total)*100);
+    document.getElementById('progressBar').style.width = pct+'%';
+    document.getElementById('progressText').textContent = pct+'%';
+  }
+
+  document.getElementById('department').addEventListener('input', updateProgress);
+  document.getElementById('jobTitle').addEventListener('input', updateProgress);
+
+  // ---- VALIDATION & SUBMIT ----
+  document.getElementById('surveyForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    function checkField(id, errId, condition) {
+      const errEl = document.getElementById(errId);
+      const group = document.getElementById(id)?.closest('.form-group') || errEl?.closest('.form-group');
+      if(!condition){
+        errEl.classList.add('show');
+        if(group) group.classList.add('has-error');
+        valid = false;
+      } else {
+        errEl.classList.remove('show');
+        if(group) group.classList.remove('has-error');
+      }
+    }
+
+    checkField('department','err-department', document.getElementById('department').value.trim() !== '');
+    checkField('jobTitle','err-jobTitle', document.getElementById('jobTitle').value.trim() !== '');
+
+    const expErr = document.getElementById('err-exp');
+    if(!document.querySelector('[name="exp"].selected')){expErr.classList.add('show');valid=false;}else expErr.classList.remove('show');
+    const usageErr = document.getElementById('err-usage');
+    if(!document.querySelector('[name="usage"].selected')){usageErr.classList.add('show');valid=false;}else usageErr.classList.remove('show');
+    const impactErr = document.getElementById('err-impact');
+    if(!document.querySelector('[name="impact"].selected')){impactErr.classList.add('show');valid=false;}else impactErr.classList.remove('show');
+    const trainErr = document.getElementById('err-training');
+    if(!document.querySelector('[name="training"].selected')){trainErr.classList.add('show');valid=false;}else trainErr.classList.remove('show');
+    const satErr = document.getElementById('err-overallSat');
+    if(!document.querySelector('#overallSat .sat-btn.selected')){satErr.classList.add('show');valid=false;}else satErr.classList.remove('show');
+    const recErr = document.getElementById('err-recommend');
+    if(!document.querySelector('[name="recommend"].selected')){recErr.classList.add('show');valid=false;}else recErr.classList.remove('show');
+
+    // check all gen rating
+    let genAllDone = true;
+    for(let i=0;i<genRatingItems.length;i++){
+      let rowOk = false;
+      for(let c=0;c<5;c++){ if(document.getElementById(`gr_${i}_${c}`)?.classList.contains('selected')) rowOk=true; }
+      if(!rowOk){genAllDone=false;}
+    }
+    const genErr = document.getElementById('err-genRating');
+    if(!genAllDone){genErr.classList.add('show');valid=false;}else genErr.classList.remove('show');
+
+    if(valid){
+      document.getElementById('successModal').classList.add('show');
+    } else {
+      const firstErr = document.querySelector('.field-error.show');
+      if(firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+
+  function resetForm() {
+    document.getElementById('surveyForm').reset();
+    document.querySelectorAll('.option-item.selected').forEach(e=>e.classList.remove('selected'));
+    document.querySelectorAll('.table-radio.selected').forEach(e=>e.classList.remove('selected'));
+    document.querySelectorAll('.sat-btn.selected').forEach(e=>e.classList.remove('selected'));
+    document.querySelectorAll('.other-input-wrap.show').forEach(e=>e.classList.remove('show'));
+    document.querySelectorAll('.field-error.show').forEach(e=>e.classList.remove('show'));
+    document.getElementById('trainingTypeWrap').style.display='none';
+    document.getElementById('successModal').classList.remove('show');
+    updateProgress();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // Responsive info-grid
+  function checkGrid(){
+    const grid = document.querySelector('.info-grid');
+    if(grid){ grid.style.gridTemplateColumns = window.innerWidth < 580 ? '1fr' : '1fr 1fr'; }
+  }
+  window.addEventListener('resize', checkGrid);
+  checkGrid();
+</script>
+</body>
+</html>
+```
